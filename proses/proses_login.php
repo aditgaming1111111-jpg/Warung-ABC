@@ -26,7 +26,7 @@
             $log = "INSERT INTO tbl_log (id_user, aktivitas,waktu) VALUES ($id_user,'login','$waktu') ";
             mysqli_query($koneksi, $log);
 
-            header("Location: dashboard.php");
+            header("Location: ../dashboard.php");
             exit;
         } else {
             $_SESSION['pesan_error'] = 'password salah!';

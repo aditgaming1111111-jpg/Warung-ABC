@@ -25,7 +25,6 @@
             <th>Kode</th>
             <th>Nama Barang</th>
             <th>Harga Satuan</th>
-            <th>Harga Satuan</th>
             <th>Stok</th>
             <th>Kadaluarsa</th>
             <th>Aksi</th>
