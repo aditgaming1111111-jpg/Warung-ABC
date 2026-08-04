@@ -31,7 +31,19 @@
 
     <h2>Selamat datang, <?php echo $_SESSION['nama_lengkap']; ?></h2>
     <p>Anda login sebagai: <?php echo $_SESSION['role']; ?></p>
-    <a href="logout.php">Logout</a>
+
+    || <a href="logout.php">Logout</a>
+
+    <ul>
+        <?php if ( $_SESSION['role'] == 'admin' || $_SESSION['role'] == 'gudang') { ?>
+            <li><a href="barang/data_barang.php">Data Barang</a></li>
+        <?php } ?>
+
+        <?php if ( $_SESSION['role'] == 'admin' || $_SESSION['role'] == 'kasir') { ?>
+            <li><a href="transaksi/transaksi.php">Transaksi Kasir</a></li>
+            <li><a href="transaksi/riwayat_transaksi.php">Riwayat Transaksi</a></li>
+        <?php } ?>
+    </ul>
     
 </body>
 </html>

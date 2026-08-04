@@ -59,7 +59,7 @@
 </head>
 <body>
 
-    <form action="proses_login.php" method="POST">
+    <form action="../proses/proses_login.php" method="POST">
 
         <h2>Login Warung </h2>
 
