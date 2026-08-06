@@ -43,7 +43,7 @@
 
     $waktu = date('Y-m-d H:i:s');
     $aktivitas = "Transaksi: $no_transaksi";
-    $log = "INSERT INTO tbl_log (id_user, aktivitas, waktu) VALUES ('$id_kasir','$aktivitas',$waktu)";
+    $log = "INSERT INTO tbl_log (id_user, aktivitas, waktu) VALUES ('$id_kasir','$aktivitas','$waktu')";
         mysqli_query($koneksi, $log);
 
     unset($_SESSION['keranjang']);
