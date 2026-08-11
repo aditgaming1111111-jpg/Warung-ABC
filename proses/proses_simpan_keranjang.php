@@ -12,6 +12,10 @@
     }
 
     $id_kasir = $_SESSION['id_user'];
+
+    $id_pelanggan = !empty($_POST['id_pelanggan']) ? (int) $_POST['id_pelanggan'] : null;
+    $id_pelanggan_sql = $id_pelanggan === null? 'NULL' : "'$id_pelanggan'";
+
     $no_transaksi = 'TRX-' . date('YmdHis');
     $tanggal = date('Y-m-d H:i:s');
 

@@ -15,6 +15,9 @@
         $total += $item['subtotal'];
     }
 
+    $sql_pelanggan = "SELECT * FROM tbl_pelanggan ORDER BY nama_pelanggan ASC";
+    $hasil_pelanggan = mysqli_query($koneksi, $sql_pelanggan);
+
 ?>
 
 <!DOCTYPE html>
@@ -375,6 +378,14 @@
                 </div>
 
                 <form action="../proses/proses_simpan_keranjang.php" method="POST">
+                    Pelanggan : 
+                    <select name="id_pelanggan">
+                        <option value=""> == Pelanggan Umum == </option>
+                        <?php while ($p = mysqli_fetch_assoc($hasil_pelanggan)) { ?>
+                        <option value="<?= $p['id_pelanggan']; ?>"></option>
+                        <?php } ?>
+                    </select>
+
                     <input type="submit" class="btn-primary" value="Simpan Transaksi">
                 </form>
             <?php } else { ?>
