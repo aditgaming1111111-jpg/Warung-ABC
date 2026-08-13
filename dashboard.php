@@ -192,6 +192,8 @@
             <?php if ( $_SESSION['role'] == 'admin' || $_SESSION['role'] == 'kasir') { ?>
                 <li><a href="transaksi/transaksi.php" class="nav">Transaksi Kasir</a></li>
                 <li><a href="transaksi/riwayat_transaksi.php" class="nav">Riwayat Transaksi</a></li>
+                <li><a href="laporan/laporan_harian.php" class="nav">Laporan Harian</a></li>
+                <li><a href="laporan/laporan_bulanan.php" class="nav">Laporan Bulanan</a></li>
             <?php } ?>
         </ul>
 

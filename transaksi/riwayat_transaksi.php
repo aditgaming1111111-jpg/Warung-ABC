@@ -12,6 +12,13 @@
 
     $hasil = mysqli_query($koneksi, $sql);
 
+    $sql = "SELECT t.id_transaksi, t.no_transaksi, t.tanggal, t.total_bayar, u.nama_lengkap AS nama_kasir
+            FROM tbl_transaksi t 
+            JOIN tbl_user u ON t.id_kasir = u.id_user
+            ORDER BY t.tanggal DESC"; 
+
+    $hasil = mysqli_query($koneksi, $sql);
+
 
 
 ?>
@@ -187,6 +194,7 @@
                         <th>Tanggal</th>
                         <th>Kasir</th>
                         <th>Total Bayar</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -197,6 +205,7 @@
                             <td><?= $row['tanggal']; ?></td>
                             <td><span class="kasir"><?= $row['nama_kasir']; ?></span></td>
                             <td class="total">Rp <?= number_format($row['total_bayar'], 0, ',', '.'); ?></td>
+                            <td><a href="../struk.php?id=<?= $row['id_transaksi']; ?>">Cetak</a></td>
                         </tr>
                         <?php } ?>
                     <?php } else { ?>
