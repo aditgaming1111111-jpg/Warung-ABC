@@ -5,13 +5,6 @@
     require_once __DIR__ . '/../config/koneksi.php';
     require_once __DIR__ . '/../includes/cek_session.php';
 
-    $sql = "SELECT t.no_transaksi, t.tanggal, t.total_bayar, u.nama_lengkap AS nama_kasir
-            FROM tbl_transaksi t
-            JOIN tbl_user u ON t.id_kasir = u.id_user
-            ORDER BY t.tanggal DESC";
-
-    $hasil = mysqli_query($koneksi, $sql);
-
     $sql = "SELECT t.id_transaksi, t.no_transaksi, t.tanggal, t.total_bayar, u.nama_lengkap AS nama_kasir
             FROM tbl_transaksi t 
             JOIN tbl_user u ON t.id_kasir = u.id_user
